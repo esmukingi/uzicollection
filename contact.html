@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UziCollections · Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* same base as before */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --deep-black: #0a0a0a;
+      --off-black: #1a1a1a;
+      --pure-white: #ffffff;
+      --neon-blue: #3b82f6;
+      --text-light: #f5f5f5;
+      --text-dim: #aaaaaa;
+      --border-dark: rgba(255,255,255,0.1);
+      --shadow-heavy: 0 8px 24px rgba(0,0,0,0.5);
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Space Grotesk', sans-serif;
+    }
+    body { background:var(--deep-black); color:var(--text-light); font-family:var(--font-body); line-height:1.6; }
+    h1,h2,h3 { font-family:var(--font-heading); font-weight:500; }
+    .container { max-width:1360px; margin:0 auto; padding:0 2rem; }
+    .section-subhead { text-transform:uppercase; letter-spacing:0.3em; font-size:0.7rem; color:var(--neon-blue); margin-bottom:0.5rem; }
+    /* header & footer – same as lookbook (copy the entire block) – we'll keep short for brevity, but in real file you'd copy exactly */
+    .site-header { position:sticky; top:0; background:var(--deep-black); border-bottom:1px solid var(--border-dark); padding:1.2rem 2rem; z-index:100; box-shadow:var(--shadow-heavy); }
+    .header-inner { display:flex; align-items:center; justify-content:space-between; max-width:1360px; margin:0 auto; }
+    .logo a { font-family:var(--font-heading); font-size:2rem; font-weight:600; text-decoration:none; color:var(--pure-white); }
+    .nav-list { display:flex; gap:2.8rem; list-style:none; }
+    .nav-list a { text-decoration:none; color:var(--text-dim); font-size:0.9rem; letter-spacing:0.1em; transition:color 0.2s; }
+    .nav-list a:hover, .nav-list a.active { color:var(--neon-blue); }
+    .header-icons { display:flex; gap:1.5rem; align-items:center; }
+    .header-icons a { color:var(--text-dim); font-size:1.2rem; transition:color 0.2s; }
+    .header-icons a:hover { color:var(--neon-blue); }
+    .menu-toggle { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--pure-white); }
+    .site-footer { background:var(--off-black); color:var(--text-dim); padding:4rem 2rem 2rem; border-top:1px solid var(--border-dark); }
+    .footer-inner { max-width:1360px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 2fr; gap:3rem; }
+    .footer-col p { font-size:0.9rem; line-height:1.6; margin:1rem 0; }
+    .footer-logo { font-family:var(--font-heading); font-size:2rem; color:var(--pure-white); }
+    .footer-col h4 { color:var(--pure-white); font-weight:400; letter-spacing:0.15em; margin-bottom:1rem; font-size:1rem; }
+    .footer-col ul { list-style:none; }
+    .footer-col li { margin-bottom:0.6rem; }
+    .footer-col a { color:var(--text-dim); text-decoration:none; font-size:0.9rem; transition:color 0.2s; }
+    .footer-col a:hover { color:var(--neon-blue); }
+    .newsletter-input { display:flex; border-bottom:1px solid #444; padding-bottom:0.5rem; margin-top:1rem; }
+    .newsletter-input input { background:transparent; border:none; color:white; padding:0.5rem 0; width:100%; outline:none; font-family:var(--font-body); }
+    .newsletter-input button { background:none; border:none; color:white; cursor:pointer; font-size:1.2rem; }
+    .social-icons { display:flex; gap:1.2rem; margin-top:1.5rem; }
+    .social-icons a { color:var(--text-dim); font-size:1.2rem; }
+    .social-icons a:hover { color:var(--neon-blue); }
+    .copyright { text-align:center; padding-top:3rem; font-size:0.75rem; color:#555; border-top:1px solid #333; margin-top:3rem; }
+    /* contact specific */
+    .contact-header { margin:3rem 0 2rem; }
+    .contact-header h1 { font-size:3rem; font-weight:400; margin-bottom:1rem; color:var(--pure-white); }
+    .contact-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:4rem; margin:3rem 0 5rem; }
+    .contact-form h2, .contact-details h2 { font-size:1.8rem; font-weight:400; margin-bottom:2rem; border-bottom:1px solid var(--border-dark); padding-bottom:0.75rem; color:var(--pure-white); }
+    .form-group { margin-bottom:1.5rem; }
+    .form-group label { display:block; font-size:0.85rem; font-weight:400; letter-spacing:0.05em; margin-bottom:0.3rem; color:var(--text-dim); }
+    .form-group input, .form-group textarea { width:100%; padding:0.8rem 0; border:none; border-bottom:1px solid #444; background:transparent; font-family:var(--font-body); font-size:1rem; color:var(--text-light); outline:none; transition:border-color 0.2s; }
+    .form-group input:focus, .form-group textarea:focus { border-bottom-color:var(--neon-blue); }
+    .form-group textarea { min-height:120px; resize:vertical; }
+    .contact-form button { margin-top:1rem; width:100%; background:var(--neon-blue); color:var(--deep-black); border:none; padding:1rem; font-size:0.9rem; font-weight:600; letter-spacing:0.1em; cursor:pointer; transition:background 0.2s; }
+    .contact-form button:hover { background:var(--pure-white); }
+    .detail-item { margin-bottom:2rem; }
+    .detail-item h3 { font-size:1.1rem; font-weight:500; margin-bottom:0.5rem; color:var(--pure-white); }
+    .detail-item p { color:var(--text-dim); line-height:1.8; }
+    .detail-item a { color:inherit; text-decoration:none; border-bottom:1px solid transparent; transition:border-color 0.2s; }
+    .detail-item a:hover { border-bottom-color:var(--neon-blue); }
+    .map-placeholder { margin-top:2rem; width:100%; height:200px; background:var(--off-black); display:flex; align-items:center; justify-content:center; color:var(--text-dim); font-size:0.9rem; border:1px solid var(--border-dark); }
+    .whatsapp-float { position:fixed; bottom:2rem; right:2rem; background:#25D366; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; box-shadow:0 4px 12px rgba(0,0,0,0.3); text-decoration:none; z-index:99; }
+    @media (max-width:1024px) { .contact-wrapper { gap:2rem; } .footer-inner { grid-template-columns:1fr 1fr; } }
+    @media (max-width:768px) { .menu-toggle { display:block; } .nav-list { position:fixed; top:70px; left:0; width:100%; background:var(--deep-black); flex-direction:column; align-items:center; padding:2rem 0; gap:1.5rem; transform:translateY(-150%); opacity:0; transition:0.3s; pointer-events:none; border-bottom:1px solid var(--border-dark); z-index:99; } .nav-list.active { transform:translateY(0); opacity:1; pointer-events:all; } .contact-wrapper { grid-template-columns:1fr; } .footer-inner { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <a href="https://wa.me/1234567890?text=Hello%20UziCollections" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo"><a href="index.html">UZICOLLECTIONS</a></div>
+      <ul class="nav-list" id="mainNav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Collections</a></li>
+        <li><a href="lookbook.html">Lookbook</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="header-icons">
+        <a href="#" id="searchIcon"><i class="fas fa-search"></i></a>
+        <a href="#" id="bagIcon"><i class="fas fa-shopping-bag"></i></a>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="contact-header">
+        <span class="section-subhead">Reach out</span>
+        <h1>Get in touch</h1>
+        <p>Questions about sizing, collaborations, or just want to talk shop? We're here.</p>
+      </div>
+      <div class="contact-wrapper">
+        <div class="contact-form">
+          <h2>Send a message</h2>
+          <form id="contactForm">
+            <div class="form-group"><label for="name">Full name</label><input type="text" id="name" required></div>
+            <div class="form-group"><label for="email">Email</label><input type="email" id="email" required></div>
+            <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject"></div>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" required></textarea></div>
+            <button type="submit">Send message</button>
+          </form>
+        </div>
+        <div class="contact-details">
+          <h2>Studio & info</h2>
+          <div class="detail-item"><h3>Email</h3><p><a href="mailto:studio@uzicollections.com">studio@uzicollections.com</a><br><a href="mailto:press@uzicollections.com">press@uzicollections.com</a></p></div>
+          <div class="detail-item"><h3>Phone</h3><p>+1 (212) 555 3420<br>Mon–Fri, 11am–7pm</p></div>
+          <div class="detail-item"><h3>Studio</h3><p>47 Wythe Ave, Brooklyn<br>NY 11249</p></div>
+          <div class="map-placeholder"><i class="fas fa-map-pin" style="margin-right:0.5rem;"></i> Map loading ...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">[same footer as lookbook]</footer>
+  <script>
+    (function() {
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          mainNav.classList.toggle('active');
+          const icon = menuToggle.querySelector('i');
+          if (icon) { icon.classList.toggle('fa-bars'); icon.classList.toggle('fa-times'); }
+        });
+        mainNav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+          });
+        });
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+          }
+        });
+      }
+      const searchIcon = document.getElementById('searchIcon');
+      const bagIcon = document.getElementById('bagIcon');
+      const msg = "awful its awfully nimble";
+      if (searchIcon) searchIcon.addEventListener('click', (e) => { e.preventDefault(); alert(msg); });
+      if (bagIcon) bagIcon.addEventListener('click', (e) => { e.preventDefault(); alert(msg); });
+
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Thanks for reaching out. We\'ll get back to you ASAP.');
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

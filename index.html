@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UziCollections · urban precision</title>
+  <!-- Fonts: industrial sans + refined serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --deep-black: #0a0a0a;
+      --off-black: #1a1a1a;
+      --pure-white: #ffffff;
+      --neon-blue: #3b82f6;        /* sharp, memorable accent */
+      --text-light: #f5f5f5;
+      --text-dim: #aaaaaa;
+      --border-dark: rgba(255,255,255,0.1);
+      --shadow-heavy: 0 8px 24px rgba(0,0,0,0.5);
+      --transition-default: all 0.2s ease;
+      --font-heading: 'Playfair Display', serif;   /* for elegance */
+      --font-body: 'Space Grotesk', sans-serif;    /* industrial */
+    }
+
+    body {
+      background-color: var(--deep-black);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .heading-serif {
+      font-family: var(--font-heading);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 0.75rem;
+      display: inline-block;
+      color: var(--pure-white);
+    }
+
+    .section-subhead {
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--neon-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      background: transparent;
+      border: 1px solid var(--neon-blue);
+      color: var(--neon-blue);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition-default);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--neon-blue);
+      color: var(--deep-black);
+      border-color: var(--neon-blue);
+    }
+
+    .btn--light {
+      border-color: var(--pure-white);
+      color: var(--pure-white);
+    }
+
+    .btn--light:hover {
+      background: var(--pure-white);
+      color: var(--deep-black);
+    }
+
+    /* ---------- HEADER (dark, sticky) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      background: var(--deep-black);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 1.2rem 2rem;
+      z-index: 100;
+      box-shadow: var(--shadow-heavy);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .logo a {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--pure-white);
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+    }
+
+    .nav-list a {
+      text-decoration: none;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+
+    .nav-list a:hover {
+      color: var(--neon-blue);
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .header-icons a {
+      color: var(--text-dim);
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+
+    .header-icons a:hover {
+      color: var(--neon-blue);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--pure-white);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background-color: var(--off-black);
+      background-image: linear-gradient(90deg, rgba(0,0,0,0.8), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1920&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 40%;
+      height: 90vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      color: var(--pure-white);
+      position: relative;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin-left: 10%;
+    }
+
+    .hero-content .section-subhead {
+      color: var(--neon-blue);
+    }
+
+    .hero-content h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 1rem 0 1.5rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    /* ---------- FEATURED COLLECTION (dark cards) ---------- */
+    .featured {
+      padding: 6rem 0;
+      background: var(--deep-black);
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .featured-card {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--off-black);
+      border: 1px solid var(--border-dark);
+    }
+
+    .featured-card img {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      opacity: 0.9;
+    }
+
+    .featured-card:hover img {
+      transform: scale(1.02);
+      opacity: 1;
+    }
+
+    .card-label {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      background: var(--deep-black);
+      color: var(--neon-blue);
+      padding: 0.8rem 2rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      font-size: 0.9rem;
+      border: 1px solid var(--neon-blue);
+    }
+
+    /* ---------- LOOKBOOK (edgy grid) ---------- */
+    .lookbook {
+      padding: 4rem 0 6rem;
+      background: var(--off-black);
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .lookbook-item {
+      overflow: hidden;
+      background: #222;
+      border: 1px solid var(--border-dark);
+    }
+
+    .lookbook-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+      filter: grayscale(30%);
+    }
+
+    .lookbook-item:hover img {
+      transform: scale(1.02);
+      filter: grayscale(0%);
+    }
+
+    .lookbook-item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: 1/1.2; }
+    .lookbook-item:nth-child(2) { aspect-ratio: 0.8/1.2; }
+    .lookbook-item:nth-child(3) { aspect-ratio: 0.8/1.2; }
+    .lookbook-item:nth-child(4) { grid-column: span 2; aspect-ratio: 2/1; }
+
+    /* ---------- BRAND STORY (dark theme) ---------- */
+    .brand-story {
+      padding: 6rem 0;
+      background: var(--deep-black);
+      text-align: center;
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .story-content {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .story-content p {
+      font-size: 1.2rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    /* ---------- FOOTER (dark) ---------- */
+    .site-footer {
+      background: var(--off-black);
+      color: var(--text-dim);
+      padding: 4rem 2rem 2rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 2fr;
+      gap: 3rem;
+    }
+
+    .footer-col p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 1rem 0;
+    }
+
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--pure-white);
+    }
+
+    .footer-col h4 {
+      color: var(--pure-white);
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--neon-blue);
+    }
+
+    .newsletter-input {
+      display: flex;
+      border-bottom: 1px solid #444;
+      padding-bottom: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .newsletter-input input {
+      background: transparent;
+      border: none;
+      color: white;
+      padding: 0.5rem 0;
+      width: 100%;
+      outline: none;
+      font-family: var(--font-body);
+    }
+
+    .newsletter-input button {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icons a {
+      color: var(--text-dim);
+      font-size: 1.2rem;
+    }
+
+    .social-icons a:hover {
+      color: var(--neon-blue);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 3rem;
+      font-size: 0.75rem;
+      color: #555;
+      border-top: 1px solid #333;
+      margin-top: 3rem;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media screen and (max-width: 1024px) {
+      .lookbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .lookbook-item:nth-child(1) { grid-column: span 2; aspect-ratio: 2/1; }
+      .lookbook-item:nth-child(2) { grid-column: span 1; }
+      .lookbook-item:nth-child(3) { grid-column: span 1; }
+      .lookbook-item:nth-child(4) { grid-column: span 2; aspect-ratio: 2/1; }
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .site-header {
+        padding: 1rem;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .nav-list {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--deep-black);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.2s;
+        pointer-events: none;
+        border-bottom: 1px solid var(--border-dark);
+      }
+      .nav-list.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+      }
+      .header-icons {
+        gap: 1rem;
+      }
+      .hero-content {
+        margin-left: 5%;
+        margin-right: 5%;
+      }
+      .hero-content h1 {
+        font-size: 3rem;
+      }
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+      .featured-card img {
+        height: 450px;
+      }
+      .lookbook-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .lookbook-item:nth-child(1),
+      .lookbook-item:nth-child(2),
+      .lookbook-item:nth-child(3),
+      .lookbook-item:nth-child(4) {
+        grid-column: span 1;
+        aspect-ratio: 1/1.2;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <a href="index.html">UZICOLLECTIONS</a>
+      </div>
+      <ul class="nav-list" id="mainNav">
+        <li><a href="shop.html">Collections</a></li>
+        <li><a href="lookbook.html">Lookbook</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="header-icons">
+        <a href="#" id="searchIcon" aria-label="Search"><i class="fas fa-search"></i></a>
+        <a href="#" id="bagIcon" aria-label="Bag"><i class="fas fa-shopping-bag"></i></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO with urban vibe -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="section-subhead">UziCollections</span>
+        <h1>Street precision,<br>urban soul</h1>
+        <p>Bold cuts, technical fabrics — engineered for the city that never sleeps.</p>
+        <a href="shop.html" class="btn btn--light">Explore collection</a>
+      </div>
+    </section>
+
+    <!-- FEATURED COLLECTION -->
+    <section class="featured container">
+      <span class="section-subhead">Signature</span>
+      <h2>Featured drops</h2>
+      <div class="featured-grid">
+        <div class="featured-card">
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1974&auto=format&fit=crop" alt="Oversized hoodie" loading="lazy">
+          <div class="card-label">Technical hoodie</div>
+        </div>
+        <div class="featured-card">
+          <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1974&auto=format&fit=crop" alt="Cargo pants" loading="lazy">
+          <div class="card-label">Cargo utility</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOOKBOOK grid -->
+    <section class="lookbook">
+      <div class="container">
+        <span class="section-subhead">Visual archive</span>
+        <h2>Lookbook</h2>
+      </div>
+      <div class="lookbook-grid container">
+        <div class="lookbook-item">
+          <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1887&auto=format&fit=crop" alt="street style 1" loading="lazy">
+        </div>
+        <div class="lookbook-item">
+          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=1974&auto=format&fit=crop" alt="street style 2" loading="lazy">
+        </div>
+        <div class="lookbook-item">
+          <img src="https://images.unsplash.com/photo-1516257984-b0b4d9df5cd6?q=80&w=1887&auto=format&fit=crop" alt="street style 3" loading="lazy">
+        </div>
+        <div class="lookbook-item">
+          <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?q=80&w=1935&auto=format&fit=crop" alt="street style 4" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND STORY -->
+    <section class="brand-story container">
+      <div class="story-content">
+        <span class="section-subhead">Uzi ethos</span>
+        <h2>Forged in concrete</h2>
+        <p>We draw inspiration from the raw energy of the metropolis. Every piece is built to withstand the rhythm of the street — functional, fearless, and unmistakable.</p>
+        <a href="about.html" class="btn">Read the story</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-logo">UZICOLLECTIONS</div>
+        <p>Urban wear engineered for the bold.<br>Est. 2025</p>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="#">Stores</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Get early access to drops.</p>
+        <div class="newsletter-input">
+          <input type="email" placeholder="Your email" aria-label="Email">
+          <button aria-label="Subscribe"><i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © UZICOLLECTIONS — built for the streets
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Mobile menu
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          mainNav.classList.toggle('active');
+          const icon = menuToggle.querySelector('i');
+          if (icon) {
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+          }
+        });
+        mainNav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) {
+              icon.classList.remove('fa-times');
+              icon.classList.add('fa-bars');
+            }
+          });
+        });
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) {
+              icon.classList.remove('fa-times');
+              icon.classList.add('fa-bars');
+            }
+          }
+        });
+      }
+
+      // Icon interactions (same memorable message)
+      const searchIcon = document.getElementById('searchIcon');
+      const bagIcon = document.getElementById('bagIcon');
+      const message = "awful its awfully nimble";
+      if (searchIcon) {
+        searchIcon.addEventListener('click', (e) => { e.preventDefault(); alert(message); });
+      }
+      if (bagIcon) {
+        bagIcon.addEventListener('click', (e) => { e.preventDefault(); alert(message); });
+      }
+    })();
+  </script>
+</body>
+</html>

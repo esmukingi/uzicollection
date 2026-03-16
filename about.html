@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UziCollections · About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* same base as lookbook.html */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --deep-black: #0a0a0a;
+      --off-black: #1a1a1a;
+      --pure-white: #ffffff;
+      --neon-blue: #3b82f6;
+      --text-light: #f5f5f5;
+      --text-dim: #aaaaaa;
+      --border-dark: rgba(255,255,255,0.1);
+      --shadow-heavy: 0 8px 24px rgba(0,0,0,0.5);
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Space Grotesk', sans-serif;
+    }
+    body { background:var(--deep-black); color:var(--text-light); font-family:var(--font-body); line-height:1.6; }
+    h1,h2,h3 { font-family:var(--font-heading); font-weight:500; }
+    .container { max-width:1360px; margin:0 auto; padding:0 2rem; }
+    .section-subhead { text-transform:uppercase; letter-spacing:0.3em; font-size:0.7rem; color:var(--neon-blue); margin-bottom:0.5rem; }
+    /* header & footer same as lookbook.html – copy exactly */
+    .site-header { position:sticky; top:0; background:var(--deep-black); border-bottom:1px solid var(--border-dark); padding:1.2rem 2rem; z-index:100; box-shadow:var(--shadow-heavy); }
+    .header-inner { display:flex; align-items:center; justify-content:space-between; max-width:1360px; margin:0 auto; }
+    .logo a { font-family:var(--font-heading); font-size:2rem; font-weight:600; text-decoration:none; color:var(--pure-white); }
+    .nav-list { display:flex; gap:2.8rem; list-style:none; }
+    .nav-list a { text-decoration:none; color:var(--text-dim); font-size:0.9rem; letter-spacing:0.1em; transition:color 0.2s; }
+    .nav-list a:hover, .nav-list a.active { color:var(--neon-blue); }
+    .header-icons { display:flex; gap:1.5rem; align-items:center; }
+    .header-icons a { color:var(--text-dim); font-size:1.2rem; transition:color 0.2s; }
+    .header-icons a:hover { color:var(--neon-blue); }
+    .menu-toggle { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--pure-white); }
+    .site-footer { background:var(--off-black); color:var(--text-dim); padding:4rem 2rem 2rem; border-top:1px solid var(--border-dark); }
+    .footer-inner { max-width:1360px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 2fr; gap:3rem; }
+    .footer-col p { font-size:0.9rem; line-height:1.6; margin:1rem 0; }
+    .footer-logo { font-family:var(--font-heading); font-size:2rem; color:var(--pure-white); }
+    .footer-col h4 { color:var(--pure-white); font-weight:400; letter-spacing:0.15em; margin-bottom:1rem; font-size:1rem; }
+    .footer-col ul { list-style:none; }
+    .footer-col li { margin-bottom:0.6rem; }
+    .footer-col a { color:var(--text-dim); text-decoration:none; font-size:0.9rem; transition:color 0.2s; }
+    .footer-col a:hover { color:var(--neon-blue); }
+    .newsletter-input { display:flex; border-bottom:1px solid #444; padding-bottom:0.5rem; margin-top:1rem; }
+    .newsletter-input input { background:transparent; border:none; color:white; padding:0.5rem 0; width:100%; outline:none; font-family:var(--font-body); }
+    .newsletter-input button { background:none; border:none; color:white; cursor:pointer; font-size:1.2rem; }
+    .social-icons { display:flex; gap:1.2rem; margin-top:1.5rem; }
+    .social-icons a { color:var(--text-dim); font-size:1.2rem; }
+    .social-icons a:hover { color:var(--neon-blue); }
+    .copyright { text-align:center; padding-top:3rem; font-size:0.75rem; color:#555; border-top:1px solid #333; margin-top:3rem; }
+    /* about specific */
+    .about-header { margin:3rem 0 2rem; text-align:center; }
+    .about-header h1 { font-size:3rem; font-weight:400; margin-bottom:1rem; color:var(--pure-white); }
+    .about-header p { max-width:700px; margin:0 auto; color:var(--text-dim); font-size:1.1rem; }
+    .about-image-full { width:100%; max-height:600px; overflow:hidden; margin:2rem 0 3rem; border:1px solid var(--border-dark); }
+    .about-image-full img { width:100%; height:100%; object-fit:cover; filter:grayscale(30%); }
+    .about-story { display:grid; grid-template-columns:1fr 1fr; gap:4rem; margin:4rem 0; align-items:center; }
+    .about-story-text h2 { font-size:2rem; font-weight:400; margin-bottom:1.5rem; border-bottom:1px solid var(--border-dark); padding-bottom:0.75rem; display:inline-block; color:var(--pure-white); }
+    .about-story-text p { margin-bottom:1.5rem; color:var(--text-dim); }
+    .about-story-image { background:var(--off-black); aspect-ratio:4/5; overflow:hidden; border:1px solid var(--border-dark); }
+    .about-story-image img { width:100%; height:100%; object-fit:cover; filter:grayscale(20%); }
+    .studio-section { margin:5rem 0; text-align:center; }
+    .studio-section h2 { font-size:2.2rem; font-weight:400; margin-bottom:1rem; color:var(--pure-white); }
+    .studio-section > p { max-width:600px; margin:0 auto 3rem; color:var(--text-dim); }
+    .studio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .studio-member { text-align:left; }
+    .member-image { background:var(--off-black); aspect-ratio:1/1.2; overflow:hidden; margin-bottom:1rem; border:1px solid var(--border-dark); }
+    .member-image img { width:100%; height:100%; object-fit:cover; filter:grayscale(20%); }
+    .member-name { font-size:1.2rem; font-weight:400; margin-bottom:0.2rem; color:var(--pure-white); }
+    .member-role { font-size:0.9rem; color:var(--neon-blue); letter-spacing:0.05em; }
+    .whatsapp-float { position:fixed; bottom:2rem; right:2rem; background:#25D366; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; box-shadow:0 4px 12px rgba(0,0,0,0.3); text-decoration:none; z-index:99; }
+    @media (max-width:1024px) { .about-story { gap:2rem; } .studio-grid { grid-template-columns:repeat(2,1fr); } .footer-inner { grid-template-columns:1fr 1fr; } }
+    @media (max-width:768px) { .menu-toggle { display:block; } .nav-list { position:fixed; top:70px; left:0; width:100%; background:var(--deep-black); flex-direction:column; align-items:center; padding:2rem 0; gap:1.5rem; transform:translateY(-150%); opacity:0; transition:0.3s; pointer-events:none; border-bottom:1px solid var(--border-dark); z-index:99; } .nav-list.active { transform:translateY(0); opacity:1; pointer-events:all; } .about-story { grid-template-columns:1fr; } .about-story-image { order:-1; } .studio-grid { grid-template-columns:1fr; } .footer-inner { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <a href="https://wa.me/1234567890?text=Hello%20UziCollections" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo"><a href="index.html">UZICOLLECTIONS</a></div>
+      <ul class="nav-list" id="mainNav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Collections</a></li>
+        <li><a href="lookbook.html">Lookbook</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="header-icons">
+        <a href="#" id="searchIcon"><i class="fas fa-search"></i></a>
+        <a href="#" id="bagIcon"><i class="fas fa-shopping-bag"></i></a>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="about-header">
+        <h1>Concrete roots</h1>
+        <p>UziCollections was born in the heart of the city, where grit meets creativity. We design for those who move through the streets with purpose.</p>
+      </div>
+      <div class="about-image-full">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop" alt="urban studio">
+      </div>
+      <div class="about-story">
+        <div class="about-story-text">
+          <h2>Forged in the city</h2>
+          <p>Every piece starts with a sketch on a subway napkin, a photograph of a fading mural, or the way light hits a chain-link fence. We translate these moments into garments that feel both familiar and forward.</p>
+          <p>Our studio is a raw space in Brooklyn where we prototype, test, and refine. We work with local manufacturers who share our obsession with durability and detail.</p>
+          <p>No hype, no gimmicks — just clothes that earn their place in your rotation.</p>
+        </div>
+        <div class="about-story-image">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1e45883d6f?q=80&w=1974&auto=format&fit=crop" alt="crafting denim">
+        </div>
+      </div>
+      <div class="studio-section">
+        <h2>The crew</h2>
+        <p>Heads of design, fabric, and fit — all streetwear veterans.</p>
+        <div class="studio-grid">
+          <div class="studio-member">
+            <div class="member-image"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop" alt="Maya"></div>
+            <h3 class="member-name">Maya R.</h3>
+            <p class="member-role">Creative director</p>
+          </div>
+          <div class="studio-member">
+            <div class="member-image"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop" alt="Darius"></div>
+            <h3 class="member-name">Darius K.</h3>
+            <p class="member-role">Head of design</p>
+          </div>
+          <div class="studio-member">
+            <div class="member-image"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1974&auto=format&fit=crop" alt="Leila"></div>
+            <h3 class="member-name">Leila M.</h3>
+            <p class="member-role">Textile specialist</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">[same footer as lookbook]</footer>
+  <script>
+    (function() {
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          mainNav.classList.toggle('active');
+          const icon = menuToggle.querySelector('i');
+          if (icon) { icon.classList.toggle('fa-bars'); icon.classList.toggle('fa-times'); }
+        });
+        mainNav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+          });
+        });
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+          }
+        });
+      }
+      const searchIcon = document.getElementById('searchIcon');
+      const bagIcon = document.getElementById('bagIcon');
+      const msg = "awful its awfully nimble";
+      if (searchIcon) searchIcon.addEventListener('click', (e) => { e.preventDefault(); alert(msg); });
+      if (bagIcon) bagIcon.addEventListener('click', (e) => { e.preventDefault(); alert(msg); });
+    })();
+  </script>
+</body>
+</html>
